@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { WebsiteData, SectionType } from "../types";
 
@@ -10,19 +9,27 @@ export const generateWebsite = async (prompt: string, colorPrefs?: { primary: st
 
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
-    contents: `You are a Senior Visual Director specializing in high-end brutalist editorial design.
-    Create a layout for "Daria Zapolnova", a Junior Marketing Media Specialist.
-    Prompt context: "${prompt}".
-    
-    CRITICAL VISUAL RULES:
-    1. NAME COLOR: Use the Primary Color (${primary}, Red) for the name text in all contexts.
-    2. PROFESSIONAL TEXT COLOR: Information like "Editorial Media Engine", "Junior Marketing Media Specialist", and "Edition v6.5" must be DARK GREY (#1A1A1A). These labels will sit on light grey high-contrast backgrounds.
-    3. TECHNICAL LAYOUT: Replicate a balanced centered composition with diamond logos and light blue/grey technical bounding boxes for professional information.
-    4. STYLE: High-resolution editorial vibes, spray paint aura on the name using the primary color (${primary}), and sharp technical borders for the dark grey text sections.
-    
-    CHROMA: Primary: ${primary}, Accent: ${accent}.
-    
-    Return JSON with HERO, GALLERY, MANIFESTO, and CONTACT sections.`,
+    contents: `Act as a Senior Creative Strategist and Design Director. Create a high-end, Dossier-style portfolio for: "${prompt}".
+
+The visual concept is "Strategic Brutalism" — precision-engineered layouts with raw editorial impact.
+
+MANDATORY ARCHITECTURE:
+1. SITE_TITLE: Full Professional Identity.
+2. HERO: Bold, cinematic introduction with a high-res spray-painted title.
+3. MANIFESTO: An authoritative "Mission Logic" editorial block.
+4. GALLERY (FIELD_REPORTS): 4-6 high-impact project records. Each record MUST have:
+   - "label": Tactical identifier (e.g., [SYSTEM_01], [INTERVENTION], [PROTOCOL]).
+   - "tags": Strategic focus areas (e.g., Narrative Design, Visual Systems).
+   - "date": Project timeline (e.g., Q2 // 2024).
+5. DOSSIER (CORE_CAPABILITIES): Technical grid of skills presented as "Operational Nodes".
+6. CONTACT: Direct transmission channels.
+
+EDITORIAL TONE:
+- Authoritative, precise, and visionary.
+- Use military-industrial and editorial terminology (Nodes, Archives, Interventions, Logic, Protocol).
+- Headers and labels must be UPPERCASE.
+
+Return strictly valid JSON for the provided schema.`,
     config: {
       responseMimeType: "application/json",
       responseSchema: {
@@ -57,7 +64,9 @@ export const generateWebsite = async (prompt: string, colorPrefs?: { primary: st
                       title: { type: Type.STRING },
                       description: { type: Type.STRING },
                       label: { type: Type.STRING },
-                      imageUrl: { type: Type.STRING }
+                      date: { type: Type.STRING },
+                      imageUrl: { type: Type.STRING },
+                      tags: { type: Type.ARRAY, items: { type: Type.STRING } }
                     }
                   }
                 }

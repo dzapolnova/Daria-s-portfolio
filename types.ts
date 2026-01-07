@@ -1,12 +1,9 @@
-
 export enum SectionType {
   HERO = 'HERO',
   GALLERY = 'GALLERY',
   MANIFESTO = 'MANIFESTO',
   DOSSIER = 'DOSSIER',
-  TESTIMONIALS = 'TESTIMONIALS',
-  CONTACT = 'CONTACT',
-  FOOTER = 'FOOTER'
+  CONTACT = 'CONTACT'
 }
 
 export type ThemeMode = 'dark' | 'light';
@@ -18,15 +15,13 @@ export interface SiteSection {
   subtitle?: string;
   content?: string;
   imageUrl?: string;
-  imageCaption?: string;
   items?: Array<{
     title: string;
     description: string;
     label?: string;
     date?: string;
     imageUrl?: string;
-    author?: string;
-    role?: string;
+    tags?: string[];
   }>;
 }
 

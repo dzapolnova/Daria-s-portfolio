@@ -3,154 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DARIA ZAPOLNOVA | DOSSIER</title>
-  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 L90 50 L50 90 L10 50 Z' fill='%23FF0000' /><text x='50' y='62' fill='white' font-family='sans-serif' font-weight='900' font-size='32' text-anchor='middle'>DZ</text></svg>">
+  <title>DARIA ZAPOLNOVA | STRATEGIC DOSSIER</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='65' fill='white' font-family='sans-serif' font-weight='900' font-size='40' text-anchor='middle'>DZ</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,900;1,900&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #FF0000;
-      --bg-grey: #e5e5e5;
-      --text-dark: #1A1A1A;
+      --bg: #F0F0F0;
+      --text: #000000;
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
     }
+
+    * { cursor: none !important; }
+
     body { 
       font-family: 'Space Grotesk', sans-serif; 
-      background-color: var(--bg-grey);
-      color: #000;
+      background-color: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-    
-    .vignette-bg {
-      background: radial-gradient(circle at center, #ffffff 0%, #e8e8e8 70%, #dcdcdc 100%);
-      position: relative;
+      text-rendering: optimizeLegibility;
     }
 
     /* High-Definition Grain Overlay */
-    .vignette-bg::before {
-      content: "";
+    .grain-overlay {
       position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      opacity: 0.06;
+      inset: -200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.08;
       pointer-events: none;
-      z-index: 99;
+      z-index: 9999;
+      animation: grain 8s steps(10) infinite;
     }
 
-    /* Aggressive High-Res Spray Aura */
+    @keyframes grain {
+      0%, 100% { transform:translate(0, 0) }
+      10% { transform:translate(-5%, -10%) }
+      30% { transform:translate(7%, -25%) }
+      50% { transform:translate(-15%, 10%) }
+      70% { transform:translate(0%, 15%) }
+      90% { transform:translate(-10%, 10%) }
+    }
+
+    .custom-cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), background 0.3s;
+      will-change: transform;
+    }
+
+    .cursor-follower {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--text);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s linear, width 0.3s, height 0.3s;
+      will-change: transform;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px) skewY(1deg);
+      transition: opacity 1.2s var(--ease-out-expo), transform 1.2s var(--ease-out-expo);
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0) skewY(0);
+    }
+
     .spray-text {
-      color: var(--spray-color, var(--primary));
-      filter: url(#sprayFilter) blur(0.4px);
-      text-shadow: 
-        0 0 10px var(--aura-color, var(--primary)),
-        0 0 25px var(--aura-color, var(--primary)),
-        0 0 50px var(--aura-color, var(--primary));
-      mix-blend-mode: normal;
+      color: var(--primary);
+      filter: url(#sprayFilter);
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
       position: relative;
       display: inline-block;
       line-height: 0.85;
-      transition: color 0.5s ease-in-out, text-shadow 0.5s ease-in-out;
     }
 
-    .spray-blob {
-      background: var(--primary);
-      filter: blur(55px);
-      border-radius: 50%;
-      opacity: 0.35;
-      mix-blend-mode: multiply;
-      pointer-events: none;
-      animation: floatSmooth 20s ease-in-out infinite alternate;
+    .grid-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), 
+                        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    @keyframes floatSmooth {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(25px, -15px) scale(1.05); }
-    }
+    .unbounded { font-family: 'Unbounded', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
 
-    /* Technical Bounding Box Style from Screenshot */
-    .screenshot-box {
-      border: 1px solid #7eb6ff;
-      padding: 20px 60px;
-      position: relative;
-      background: rgba(255, 255, 255, 0.02);
-      backdrop-filter: blur(2px);
+    .brutalist-card {
+      background: #fff;
+      border: 2px solid #000;
+      transition: all 0.4s var(--ease-out-expo);
     }
-
-    .name-box {
-      padding: 15px 40px;
-      display: inline-block;
-      margin-bottom: 40px;
-      position: relative;
+    .brutalist-card:hover {
+      transform: translate(-8px, -8px);
+      box-shadow: 16px 16px 0 var(--primary);
     }
-
-    .info-underline {
-      display: inline-block;
-      border-bottom: 1px solid #1A1A1A;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-    }
-
-    .paint-drip {
-      position: absolute;
-      width: 4px;
-      background: var(--primary);
-      border-bottom-left-radius: 4px;
-      border-bottom-right-radius: 4px;
-      filter: blur(1.5px);
-      mix-blend-mode: multiply;
-      animation: dripDown 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      transform-origin: top;
-      opacity: 0;
-      z-index: 5;
-    }
-
-    .spray-splat {
-      position: absolute;
-      background: var(--primary);
-      border-radius: 50%;
-      filter: blur(12px);
-      mix-blend-mode: multiply;
-      opacity: 0.4;
-      pointer-events: none;
-      z-index: 1;
-      animation: splatterIn 0.8s ease-out forwards;
-      transform: scale(0);
-    }
-
-    @keyframes splatterIn {
-      to { transform: scale(1); }
-    }
-
-    @keyframes dripDown {
-      0% { height: 0; opacity: 0; }
-      20% { opacity: 0.95; }
-      100% { height: 160px; opacity: 0.8; }
-    }
-
-    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #000; }
   </style>
 
   <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
     <filter id="sprayFilter">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
-<script type="importmap">
+
+  <script type="importmap">
 {
   "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.474.0",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
+    "react/": "https://esm.sh/react@^19.2.3/"
   }
 }
 </script>
 </head>
-<body class="selection:bg-black selection:text-white">
+<body class="selection:bg-red-500 selection:text-white overflow-x-hidden">
+  <div class="grain-overlay"></div>
+  <div id="cursor" class="custom-cursor"></div>
+  <div id="follower" class="cursor-follower"></div>
   <div id="root"></div>
+
+  <script type="module">
+    import "./index.tsx";
+
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('follower');
+    
+    document.addEventListener('mousemove', (e) => {
+      const { clientX, clientY } = e;
+      cursor.style.transform = `translate(${clientX}px, ${clientY}px)`;
+      follower.style.transform = `translate(${clientX}px, ${clientY}px)`;
+    });
+
+    document.addEventListener('mousedown', () => {
+      cursor.style.width = '30px';
+      cursor.style.height = '30px';
+      cursor.style.background = '#000';
+    });
+
+    document.addEventListener('mouseup', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      cursor.style.background = '#FF0000';
+    });
+  </script>
 </body>
 </html>
