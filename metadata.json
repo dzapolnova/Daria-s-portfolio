@@ -1,0 +1,7 @@
+{
+  "name": "AI Site Forge",
+  "description": "A high-end, AI-powered website builder that generates complete, responsive landing pages from a single natural language description using Gemini 3.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

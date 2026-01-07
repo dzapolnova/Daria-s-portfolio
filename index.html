@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DARIA ZAPOLNOVA | DOSSIER</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 L90 50 L50 90 L10 50 Z' fill='%23FF0000' /><text x='50' y='62' fill='white' font-family='sans-serif' font-weight='900' font-size='32' text-anchor='middle'>DZ</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,900;1,900&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FF0000;
+      --bg-grey: #e5e5e5;
+      --text-dark: #1A1A1A;
+    }
+    body { 
+      font-family: 'Space Grotesk', sans-serif; 
+      background-color: var(--bg-grey);
+      color: #000;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .vignette-bg {
+      background: radial-gradient(circle at center, #ffffff 0%, #e8e8e8 70%, #dcdcdc 100%);
+      position: relative;
+    }
+
+    /* High-Definition Grain Overlay */
+    .vignette-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* Aggressive High-Res Spray Aura */
+    .spray-text {
+      color: var(--spray-color, var(--primary));
+      filter: url(#sprayFilter) blur(0.4px);
+      text-shadow: 
+        0 0 10px var(--aura-color, var(--primary)),
+        0 0 25px var(--aura-color, var(--primary)),
+        0 0 50px var(--aura-color, var(--primary));
+      mix-blend-mode: normal;
+      position: relative;
+      display: inline-block;
+      line-height: 0.85;
+      transition: color 0.5s ease-in-out, text-shadow 0.5s ease-in-out;
+    }
+
+    .spray-blob {
+      background: var(--primary);
+      filter: blur(55px);
+      border-radius: 50%;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      animation: floatSmooth 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSmooth {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -15px) scale(1.05); }
+    }
+
+    /* Technical Bounding Box Style from Screenshot */
+    .screenshot-box {
+      border: 1px solid #7eb6ff;
+      padding: 20px 60px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(2px);
+    }
+
+    .name-box {
+      padding: 15px 40px;
+      display: inline-block;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .info-underline {
+      display: inline-block;
+      border-bottom: 1px solid #1A1A1A;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .paint-drip {
+      position: absolute;
+      width: 4px;
+      background: var(--primary);
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      filter: blur(1.5px);
+      mix-blend-mode: multiply;
+      animation: dripDown 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      transform-origin: top;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    .spray-splat {
+      position: absolute;
+      background: var(--primary);
+      border-radius: 50%;
+      filter: blur(12px);
+      mix-blend-mode: multiply;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+      animation: splatterIn 0.8s ease-out forwards;
+      transform: scale(0);
+    }
+
+    @keyframes splatterIn {
+      to { transform: scale(1); }
+    }
+
+    @keyframes dripDown {
+      0% { height: 0; opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { height: 160px; opacity: 0.8; }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #000; }
+  </style>
+
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <filter id="sprayFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+    </filter>
+  </svg>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body class="selection:bg-black selection:text-white">
+  <div id="root"></div>
+</body>
+</html>
